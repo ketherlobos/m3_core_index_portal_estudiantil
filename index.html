@@ -2,130 +2,81 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Portal Estudiantil del Liceo Bicentenario Insuco N°2"
-    >
+    <meta name="description"
+        content="Portal Estudiantil del Liceo Bicentenario Insuco N°2">
 
     <title>Portal Estudiantil | Insuco N°2</title>
 
-    <!-- CSS de Flask -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/index.css') }}"
-    >
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <!-- Font Awesome -->
-    <link
-        rel="preconnect"
-        href="https://cdnjs.cloudflare.com"
-        crossorigin
-    >
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css">
 </head>
-
 
 <body>
 
-
-    <!-- =====================================================
-         BARRA SUPERIOR
-    ====================================================== -->
-
+    <!-- BARRA SUPERIOR -->
     <div class="top-bar">
-
         <div class="top-container">
 
             <span>
                 <i class="fa-solid fa-school"></i>
-
                 Liceo Bicentenario Insuco N°2
             </span>
 
             <span>
                 <i class="fa-solid fa-circle-info"></i>
-
                 Portal Estudiantil
             </span>
 
         </div>
-
     </div>
 
 
-
-    <!-- =====================================================
-         NAVEGACIÓN
-    ====================================================== -->
-
+    <!-- HEADER / NAVEGACIÓN -->
     <header class="navbar">
 
         <div class="nav-container">
 
-
-            <!-- LOGO -->
-
-            <a
-                href="{{ url_for('index') }}"
-                class="brand"
-            >
+            <a href="index.html" class="brand">
 
                 <div class="brand-logo">
-
                     INSUCO
-
                 </div>
 
-
                 <div class="brand-text">
-
-                    <strong>
-                        INSUCO N°2
-                    </strong>
-
-                    <small>
-                        Portal Estudiantil
-                    </small>
-
+                    <strong>INSUCO N°2</strong>
+                    <small>Portal Estudiantil</small>
                 </div>
 
             </a>
 
 
-
-            <!-- MENÚ -->
-
             <nav class="main-nav">
 
-                <a
-                    href="{{ url_for('index') }}"
-                    class="active"
-                >
+                <a href="index.html" class="active">
                     Inicio
                 </a>
 
-
-                <a href="/biblioteca">
+                <a href="#biblioteca">
                     Biblioteca
                 </a>
 
-
-                <a href="/noticias">
+                <a href="#noticias">
                     Noticias
                 </a>
-
 
                 <a href="#especialidades">
                     Especialidades
@@ -134,187 +85,103 @@
             </nav>
 
 
+            <div class="nav-actions">
 
-<!-- USUARIO / LOGIN -->
+                <a href="#contacto" class="login-button">
+                    <i class="fa-solid fa-user"></i>
+                    Portal estudiantil
+                </a>
 
-<div class="nav-actions">
-
-    {% if usuario %}
-
-        <span class="user-welcome">
-            Hola, {{ usuario }}
-        </span>
-
-        <a
-            href="{{ url_for('logout') }}"
-            class="login-button"
-        >
-
-            <i class="fa-solid fa-right-from-bracket"></i>
-
-            Cerrar sesión
-
-        </a>
-
-    {% else %}
-
-        <a
-            href="{{ url_for('login') }}"
-            class="login-button"
-        >
-
-            <i class="fa-solid fa-right-to-bracket"></i>
-
-            Iniciar sesión
-
-        </a>
-
-    {% endif %}
-
-</div>
+            </div>
 
 
-
-            <!-- MENÚ MÓVIL -->
-
-            <button
-                class="menu-button"
+            <button class="menu-button"
                 aria-label="Abrir menú"
-                onclick="toggleMenu()"
-            >
+                onclick="toggleMenu()">
 
                 <i class="fa-solid fa-bars"></i>
 
             </button>
-
 
         </div>
 
     </header>
 
 
-
-    <!-- =====================================================
-         CONTENIDO PRINCIPAL
-    ====================================================== -->
-
+    <!-- CONTENIDO PRINCIPAL -->
     <main>
 
 
-        <!-- =================================================
-             HERO
-        ================================================== -->
-
+        <!-- HERO -->
         <section class="hero">
 
             <div class="hero-container">
 
-
                 <div class="hero-content">
 
-
                     <span class="hero-tag">
-
                         PORTAL ESTUDIANTIL
-
                     </span>
 
-
                     <h1>
-
                         Aprende.
-
-                        <span>
-                            Explora.
-                        </span>
-
+                        <span>Explora.</span>
                         Prepárate.
-
                     </h1>
 
-
                     <p>
-
                         Un espacio para acceder a material académico,
                         noticias y recursos que complementan tu formación
                         en el Insuco N°2.
-
                     </p>
 
 
                     <div class="hero-buttons">
 
-
-                        <a
-                            href="/biblioteca"
-                            class="button button-primary"
-                        >
+                        <a href="#biblioteca"
+                            class="button button-primary">
 
                             <i class="fa-solid fa-book-open"></i>
-
                             Explorar biblioteca
 
                         </a>
 
 
-                        <a
-                            href="/noticias"
-                            class="button button-secondary"
-                        >
+                        <a href="#noticias"
+                            class="button button-secondary">
 
                             Ver noticias
-
                             <i class="fa-solid fa-arrow-right"></i>
 
                         </a>
 
-
                     </div>
-
 
                 </div>
 
-
-
-                <!-- TARJETA DESTACADA -->
 
                 <div class="hero-card">
 
-
                     <div class="hero-card-icon">
-
                         <i class="fa-solid fa-graduation-cap"></i>
-
                     </div>
 
-
                     <h2>
-
                         Tu formación,
                         más allá del aula.
-
                     </h2>
 
-
                     <p>
-
                         Accede a recursos de distintas asignaturas
                         y especialidades del liceo.
-
                     </p>
 
-
-                    <a href="/biblioteca">
-
+                    <a href="#biblioteca">
                         Ir a Biblioteca
-
                         <i class="fa-solid fa-arrow-right"></i>
-
                     </a>
 
-
                 </div>
-
 
             </div>
 
@@ -322,49 +189,33 @@
 
 
 
-        <!-- =================================================
-             ACCESOS RÁPIDOS
-        ================================================== -->
-
-        <section class="quick-access">
-
+        <!-- ACCESOS RÁPIDOS -->
+        <section class="quick-access" id="biblioteca">
 
             <div class="section-container">
 
-
                 <div class="section-heading">
-
 
                     <span>
                         ACCESOS RÁPIDOS
                     </span>
 
-
                     <h2>
                         ¿Qué estás buscando?
                     </h2>
 
-
                 </div>
-
 
 
                 <div class="quick-grid">
 
 
-                    <!-- BIBLIOTECA -->
-
-                    <a
-                        href="/biblioteca"
-                        class="quick-card"
-                    >
+                    <a href="#material"
+                        class="quick-card">
 
                         <div class="quick-icon blue">
-
                             <i class="fa-solid fa-book"></i>
-
                         </div>
-
 
                         <div>
 
@@ -372,39 +223,26 @@
                                 Biblioteca
                             </h3>
 
-
                             <p>
-
                                 Guías, apuntes,
                                 presentaciones y material
                                 complementario.
-
                             </p>
 
                         </div>
 
-
-                        <i
-                            class="fa-solid fa-arrow-right arrow"
-                        ></i>
+                        <i class="fa-solid fa-arrow-right arrow"></i>
 
                     </a>
 
 
 
-                    <!-- NOTICIAS -->
-
-                    <a
-                        href="/noticias"
-                        class="quick-card"
-                    >
+                    <a href="#noticias"
+                        class="quick-card">
 
                         <div class="quick-icon yellow">
-
                             <i class="fa-solid fa-newspaper"></i>
-
                         </div>
-
 
                         <div>
 
@@ -412,39 +250,26 @@
                                 Noticias
                             </h3>
 
-
                             <p>
-
                                 Mantente informado sobre
                                 las actividades y novedades
                                 del liceo.
-
                             </p>
 
                         </div>
 
-
-                        <i
-                            class="fa-solid fa-arrow-right arrow"
-                        ></i>
+                        <i class="fa-solid fa-arrow-right arrow"></i>
 
                     </a>
 
 
 
-                    <!-- ESPECIALIDADES -->
-
-                    <a
-                        href="#especialidades"
-                        class="quick-card"
-                    >
+                    <a href="#especialidades"
+                        class="quick-card">
 
                         <div class="quick-icon navy">
-
                             <i class="fa-solid fa-briefcase"></i>
-
                         </div>
-
 
                         <div>
 
@@ -452,23 +277,16 @@
                                 Especialidades
                             </h3>
 
-
                             <p>
-
                                 Explora las áreas técnicas
                                 disponibles en el liceo.
-
                             </p>
 
                         </div>
 
-
-                        <i
-                            class="fa-solid fa-arrow-right arrow"
-                        ></i>
+                        <i class="fa-solid fa-arrow-right arrow"></i>
 
                     </a>
-
 
                 </div>
 
@@ -478,18 +296,12 @@
 
 
 
-        <!-- =================================================
-             NOTICIAS
-        ================================================== -->
-
-        <section class="news-section">
-
+        <!-- NOTICIAS -->
+        <section class="news-section" id="noticias">
 
             <div class="section-container">
 
-
                 <div class="section-heading heading-row">
-
 
                     <div>
 
@@ -497,37 +309,27 @@
                             INFORMACIÓN
                         </span>
 
-
                         <h2>
                             Últimas noticias
                         </h2>
 
                     </div>
 
-
-                    <a
-                        href="/noticias"
-                        class="see-more"
-                    >
+                    <a href="#noticias"
+                        class="see-more">
 
                         Ver todas
-
                         <i class="fa-solid fa-arrow-right"></i>
 
                     </a>
 
-
                 </div>
-
 
 
                 <div class="news-grid">
 
 
-                    <!-- NOTICIA 1 -->
-
                     <article class="news-card">
-
 
                         <div class="news-image news-image-1">
 
@@ -537,36 +339,25 @@
 
                         </div>
 
-
                         <div class="news-content">
-
 
                             <small>
                                 Próximamente
                             </small>
 
-
                             <h3>
                                 Información institucional
                             </h3>
 
-
                             <p>
-
                                 Revisa las últimas novedades
                                 del establecimiento.
-
                             </p>
 
-
-                            <a href="/noticias">
-
+                            <a href="#noticias">
                                 Leer noticia
-
                                 <i class="fa-solid fa-arrow-right"></i>
-
                             </a>
-
 
                         </div>
 
@@ -574,10 +365,7 @@
 
 
 
-                    <!-- NOTICIA 2 -->
-
                     <article class="news-card">
-
 
                         <div class="news-image news-image-2">
 
@@ -587,36 +375,25 @@
 
                         </div>
 
-
                         <div class="news-content">
-
 
                             <small>
                                 Próximamente
                             </small>
 
-
                             <h3>
                                 Actividad estudiantil
                             </h3>
 
-
                             <p>
-
                                 Conoce las próximas actividades
                                 organizadas por el Centro de Estudiantes.
-
                             </p>
 
-
-                            <a href="/noticias">
-
+                            <a href="#noticias">
                                 Leer noticia
-
                                 <i class="fa-solid fa-arrow-right"></i>
-
                             </a>
-
 
                         </div>
 
@@ -624,10 +401,7 @@
 
 
 
-                    <!-- NOTICIA 3 -->
-
                     <article class="news-card">
-
 
                         <div class="news-image news-image-3">
 
@@ -637,42 +411,30 @@
 
                         </div>
 
-
                         <div class="news-content">
-
 
                             <small>
                                 Próximamente
                             </small>
 
-
                             <h3>
                                 Nuevo material disponible
                             </h3>
 
-
                             <p>
-
                                 Revisa los nuevos recursos
                                 disponibles en la biblioteca.
-
                             </p>
 
-
-                            <a href="/biblioteca">
-
+                            <a href="#biblioteca">
                                 Explorar biblioteca
-
                                 <i class="fa-solid fa-arrow-right"></i>
-
                             </a>
-
 
                         </div>
 
                     </article>
 
-
                 </div>
 
             </div>
@@ -681,187 +443,121 @@
 
 
 
-        <!-- =================================================
-             ESPECIALIDADES
-        ================================================== -->
-
-        <section
-            class="specialties"
-            id="especialidades"
-        >
-
+        <!-- ESPECIALIDADES -->
+        <section class="specialties"
+            id="especialidades">
 
             <div class="section-container">
 
-
                 <div class="section-heading centered">
-
 
                     <span>
                         FORMACIÓN TÉCNICO PROFESIONAL
                     </span>
 
-
                     <h2>
                         Explora nuestras especialidades
                     </h2>
 
-
                     <p>
-
                         Conoce las áreas de formación disponibles
                         y descubre contenidos antes de elegir
                         tu especialidad.
-
                     </p>
 
-
                 </div>
-
 
 
                 <div class="specialty-grid">
 
 
-                    <!-- PROGRAMACIÓN -->
-
-                    <a
-                        href="/especialidad/programacion"
-                        class="specialty-card programming"
-                    >
-
+                    <a href="#programacion"
+                        class="specialty-card programming">
 
                         <div class="specialty-number">
                             01
                         </div>
 
-
                         <div class="specialty-icon">
-
                             <i class="fa-solid fa-code"></i>
-
                         </div>
-
 
                         <h3>
                             Programación
                         </h3>
 
-
                         <p>
-
                             Desarrollo de software,
                             programación, bases de datos
                             y tecnologías web.
-
                         </p>
 
-
                         <span>
-
                             Explorar área
-
                             <i class="fa-solid fa-arrow-right"></i>
-
                         </span>
-
 
                     </a>
 
 
 
-                    <!-- ADMINISTRACIÓN -->
-
-                    <a
-                        href="/especialidad/administracion"
-                        class="specialty-card administration"
-                    >
-
+                    <a href="#administracion"
+                        class="specialty-card administration">
 
                         <div class="specialty-number">
                             02
                         </div>
 
-
                         <div class="specialty-icon">
-
                             <i class="fa-solid fa-chart-line"></i>
-
                         </div>
-
 
                         <h3>
                             Administración
                         </h3>
 
-
                         <p>
-
                             Gestión, organización,
                             procesos administrativos
                             y recursos humanos.
-
                         </p>
 
-
                         <span>
-
                             Explorar área
-
                             <i class="fa-solid fa-arrow-right"></i>
-
                         </span>
-
 
                     </a>
 
 
 
-                    <!-- CONTABILIDAD -->
-
-                    <a
-                        href="/especialidad/contabilidad"
-                        class="specialty-card accounting"
-                    >
-
+                    <a href="#contabilidad"
+                        class="specialty-card accounting">
 
                         <div class="specialty-number">
                             03
                         </div>
 
-
                         <div class="specialty-icon">
-
                             <i class="fa-solid fa-calculator"></i>
-
                         </div>
-
 
                         <h3>
                             Contabilidad
                         </h3>
 
-
                         <p>
-
                             Gestión financiera,
                             registros contables y
                             procesos tributarios.
-
                         </p>
 
-
                         <span>
-
                             Explorar área
-
                             <i class="fa-solid fa-arrow-right"></i>
-
                         </span>
 
-
                     </a>
-
 
                 </div>
 
@@ -870,330 +566,253 @@
         </section>
 
 
-<!-- =================================================
-     EXPLORA ANTES DE ELEGIR
-================================================== -->
 
-<section class="explore-specialties">
+        <!-- EXPLORA ANTES DE ELEGIR -->
+        <section class="explore-specialties">
 
-    <div class="section-container">
+            <div class="section-container">
 
-        <div class="explore-content">
+                <div class="explore-content">
 
-            <div class="explore-text">
 
-                <span>
-                    1° Y 2° MEDIO
-                </span>
+                    <div class="explore-text">
 
-                <h2>
-                    Explora antes de elegir.
-                </h2>
+                        <span>
+                            1° Y 2° MEDIO
+                        </span>
 
-                <p>
-                    Conoce las especialidades del liceo antes de
-                    llegar a 3° medio. Explora sus áreas de
-                    formación, contenidos y materiales para
-                    descubrir qué camino se adapta mejor a tus
-                    intereses.
-                </p>
+                        <h2>
+                            Explora antes de elegir.
+                        </h2>
 
-                <a
-                    href="/explorar-especialidades"
-                    class="button button-primary"
-                >
+                        <p>
+                            Conoce las especialidades del liceo antes de
+                            llegar a 3° medio. Explora sus áreas de
+                            formación, contenidos y materiales para
+                            descubrir qué camino se adapta mejor a tus
+                            intereses.
+                        </p>
 
-                    Explorar especialidades
+                        <a href="#especialidades"
+                            class="button button-primary">
 
-                    <i class="fa-solid fa-arrow-right"></i>
+                            Explorar especialidades
 
-                </a>
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <div class="explore-options">
+
+
+                        <a href="#programacion"
+                            class="explore-option">
+
+                            <div class="explore-option-icon">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Programación
+                                </h3>
+
+                                <p>
+                                    Tecnología, programación y desarrollo.
+                                </p>
+
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+
+
+                        <a href="#administracion"
+                            class="explore-option">
+
+                            <div class="explore-option-icon">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Administración
+                                </h3>
+
+                                <p>
+                                    Gestión, organización y procesos.
+                                </p>
+
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+
+
+                        <a href="#contabilidad"
+                            class="explore-option">
+
+                            <div class="explore-option-icon">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Contabilidad
+                                </h3>
+
+                                <p>
+                                    Finanzas, registros y gestión contable.
+                                </p>
+
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
 
+        </section>
 
-            <div class="explore-options">
-
-
-                <!-- PROGRAMACIÓN -->
-
-                <a
-                    href="/especialidad/programacion"
-                    class="explore-option"
-                >
-
-                    <div class="explore-option-icon">
-
-                        <i class="fa-solid fa-code"></i>
-
-                    </div>
-
-                    <div>
-
-                        <h3>
-                            Programación
-                        </h3>
-
-                        <p>
-                            Tecnología, programación y desarrollo.
-                        </p>
-
-                    </div>
-
-                    <i
-                        class="fa-solid fa-arrow-right"
-                    ></i>
-
-                </a>
-
-
-                <!-- ADMINISTRACIÓN -->
-
-                <a
-                    href="/especialidad/administracion"
-                    class="explore-option"
-                >
-
-                    <div class="explore-option-icon">
-
-                        <i class="fa-solid fa-chart-line"></i>
-
-                    </div>
-
-                    <div>
-
-                        <h3>
-                            Administración
-                        </h3>
-
-                        <p>
-                            Gestión, organización y procesos.
-                        </p>
-
-                    </div>
-
-                    <i
-                        class="fa-solid fa-arrow-right"
-                    ></i>
-
-                </a>
-
-
-                <!-- CONTABILIDAD -->
-
-                <a
-                    href="/especialidad/contabilidad"
-                    class="explore-option"
-                >
-
-                    <div class="explore-option-icon">
-
-                        <i class="fa-solid fa-calculator"></i>
-
-                    </div>
-
-                    <div>
-
-                        <h3>
-                            Contabilidad
-                        </h3>
-
-                        <p>
-                            Finanzas, registros y gestión contable.
-                        </p>
-
-                    </div>
-
-                    <i
-                        class="fa-solid fa-arrow-right"
-                    ></i>
-
-                </a>
-
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
+    </main>
 
 
 
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
-
-    <footer class="footer">
-
+    <!-- FOOTER -->
+    <footer class="footer" id="contacto">
 
         <div class="footer-container">
 
 
-            <!-- IDENTIDAD -->
-
             <div class="footer-brand">
-
 
                 <div class="brand-logo">
                     INSUCO
                 </div>
 
-
                 <h3>
                     Liceo Bicentenario Insuco N°2
                 </h3>
-
 
                 <p>
                     Portal Estudiantil
                 </p>
 
-
             </div>
 
 
 
-            <!-- PORTAL -->
-
             <div class="footer-links">
-
 
                 <h4>
                     Portal
                 </h4>
 
-
-                <a href="{{ url_for('index') }}">
+                <a href="index.html">
                     Inicio
                 </a>
 
-
-                <a href="/biblioteca">
+                <a href="#biblioteca">
                     Biblioteca
                 </a>
 
-
-                <a href="/noticias">
+                <a href="#noticias">
                     Noticias
                 </a>
 
-
-                <a href="/login">
-                    Iniciar sesión
+                <a href="#especialidades">
+                    Especialidades
                 </a>
-
 
             </div>
 
 
 
-            <!-- ESPECIALIDADES -->
-
             <div class="footer-links">
-
 
                 <h4>
                     Especialidades
                 </h4>
 
-
-                <a href="/especialidad/programacion">
+                <a href="#programacion">
                     Programación
                 </a>
 
-
-                <a href="/especialidad/administracion">
+                <a href="#administracion">
                     Administración
                 </a>
 
-
-                <a href="/especialidad/contabilidad">
+                <a href="#contabilidad">
                     Contabilidad
                 </a>
-
 
             </div>
 
 
 
-            <!-- CONTACTO -->
-
             <div class="footer-contact">
-
 
                 <h4>
                     Insuco N°2
                 </h4>
 
-
                 <p>
-
                     <i class="fa-solid fa-location-dot"></i>
-
                     Santiago, Chile
-
                 </p>
-
 
                 <p>
-
                     <i class="fa-solid fa-globe"></i>
-
                     Sitio institucional
-
                 </p>
 
-
-                <a
-                    href="https://insucodos.cl/"
+                <a href="https://insucodos.cl/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                >
+                    rel="noopener noreferrer">
 
                     Visitar sitio institucional
 
                 </a>
 
-
             </div>
-
 
         </div>
 
 
-
-        <!-- COPYRIGHT -->
 
         <div class="footer-bottom">
 
-
             <p>
-
                 © 2026 Portal Estudiantil Insuco N°2
-
             </p>
-
 
             <p>
-
                 Proyecto de apoyo a la comunidad educativa
-
             </p>
-
 
         </div>
-
 
     </footer>
 
 
 
-    <!-- =====================================================
-         JAVASCRIPT
-    ====================================================== -->
-
+    <!-- JAVASCRIPT MÍNIMO PARA MENÚ -->
     <script>
 
         function toggleMenu() {
@@ -1206,7 +825,6 @@
         }
 
     </script>
-
 
 </body>
 
